@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Amr Abdelrhman — Software Engineer</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 13mm 15mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+            font-size: 9.7pt;
+            line-height: 1.38;
+            color: #000000;
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            color: #1a0dab;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .cv-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 22pt;
+            font-weight: 700;
+            margin: 0 0 2px 0;
+            letter-spacing: -0.2px;
+        }
+
+        .headline {
+            font-size: 11.5pt;
+            font-style: italic;
+            font-weight: 400;
+            margin: 0 0 5px 0;
+            color: #111111;
+        }
+
+        .contact-line {
+            font-size: 9.2pt;
+            line-height: 1.4;
+            margin: 0;
+            color: #111111;
+        }
+
+        h2 {
+            font-size: 10.5pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 1px solid #000000;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            page-break-after: avoid;
+            break-after: avoid;
+        }
+
+        p {
+            margin: 0 0 6px 0;
+        }
+
+        .skills-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .skills-list li {
+            margin-bottom: 3px;
+        }
+
+        .entry {
+            margin-bottom: 8px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 2px;
+        }
+
+        .entry-title {
+            font-weight: 700;
+        }
+
+        .entry-org {
+            font-weight: 400;
+        }
+
+        .entry-date {
+            font-style: italic;
+            white-space: nowrap;
+            font-size: 9.3pt;
+        }
+
+        .entry-stack {
+            font-size: 9.2pt;
+            color: #222222;
+            font-style: italic;
+            margin-bottom: 2px;
+        }
+
+        ul.bullets {
+            margin: 2px 0 0 0;
+            padding-left: 16px;
+        }
+
+        ul.bullets li {
+            margin-bottom: 2.5px;
+        }
+
+        ul.bullets li:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="cv-header">
+        <h1>Amr Abdelrhman</h1>
+        <p class="headline">Software Engineer — Mobile &amp; Full-Stack</p>
+        <p class="contact-line">
+            Cairo, Egypt | +20 100 114 6532 |
+            <a href="mailto:amrmedo432@gmail.com">amrmedo432@gmail.com</a><br>
+            <a href="https://www.linkedin.com/in/amr-abdelrhman-7891aa17b/">linkedin.com/in/amr-abdelrhman</a> |
+            <a href="https://github.com/amrabdelrhman423">github.com/amrabdelrhman423</a> |
+            <a href="https://amrabdelrhman423.github.io/Resume">amrabdelrhman423.github.io/Resume</a>
+        </p>
+    </header>
+
+    <section>
+        <h2>Professional Summary</h2>
+        <p>
+            Software Engineer with 5+ years of experience shipping secure, high-scale products end to end — from cross-platform mobile applications (Flutter, Dart, Kotlin, Swift) to Node.js backend services, SQL and MongoDB data layers, Dockerized cloud deployments on AWS and GCP, and AI-powered features built with Gemini APIs and RAG. Proven track record designing Clean Architecture systems, Design Systems, and automated CI/CD pipelines across fintech, Web3, healthcare, and EdTech.
+        </p>
+    </section>
+
+    <section>
+        <h2>Technical Core Competencies</h2>
+        <ul class="skills-list">
+            <li><strong>Languages:</strong> Dart, Kotlin, Swift, Java, JavaScript, SQL</li>
+            <li><strong>Mobile Engineering:</strong> Flutter SDK, Android SDK, iOS SDK, BLoC / Cubit, RxDart, Provider, GetX</li>
+            <li><strong>Backend &amp; Databases:</strong> Node.js, REST APIs &amp; Dio, WebSockets, SQL, MongoDB, Firebase &amp; FCM, SQLCipher</li>
+            <li><strong>Cloud &amp; DevOps:</strong> Docker, AWS, GCP, GitHub Actions, CI/CD Pipelines, Git Flow, App Store Connect, Google Play Console</li>
+            <li><strong>AI &amp; Data:</strong> Gemini API, RAG, LLM Integration, Speech-to-Text (STT) / Text-to-Speech (TTS), KeyStore / Keychain, Web3 Protocols</li>
+            <li><strong>Architecture &amp; Practices:</strong> System Design, Clean Architecture, SOLID Principles, Domain-Driven Design (DDD), Test-Driven Development (TDD), Design Systems, Agile / Scrum</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Professional Experience</h2>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div><span class="entry-title">Senior Mobile Application Developer</span> <span class="entry-org">| Systel Telecom (Digital Secure Systems)</span></div>
+                <div class="entry-date">2022 – Present</div>
+            </div>
+            <ul class="bullets">
+                <li>Architected core modules of a high-security, large-scale digital banking platform, applying Clean Architecture, SOLID principles, and Test-Driven Development (TDD) to improve maintainability and reduce production defects.</li>
+                <li>Spearheaded a modular UI Design System initiative that accelerated cross-functional feature delivery timelines by 30%.</li>
+                <li>Engineered backend services with Node.js, modeled SQL and MongoDB data layers, and containerized deployments using Docker on AWS and GCP.</li>
+                <li>Integrated AI-powered features using Gemini APIs and RAG workflows alongside reactive client state management (BLoC/Cubit, RxDart) for high-frequency data handling.</li>
+                <li>Built automated CI/CD pipelines with GitHub Actions to streamline testing and multi-platform releases across iOS and Android.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div><span class="entry-title">Mobile Application Developer</span> <span class="entry-org">| RepoTec</span></div>
+                <div class="entry-date">2021 – 2022</div>
+            </div>
+            <ul class="bullets">
+                <li>Delivered production-ready Android and iOS applications supporting complex laboratory tracking and reporting workflows under strict client reliability requirements.</li>
+                <li>Engineered resilient networking layers and REST API integrations with Dio and custom interceptors, improving data fetch reliability and error handling.</li>
+                <li>Translated complex Figma specifications into responsive, pixel-perfect layouts with smooth animations and consistent cross-platform behavior.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div><span class="entry-title">Flutter Developer</span> <span class="entry-org">| Fritill (Part-Time / Contract)</span></div>
+                <div class="entry-date">2020</div>
+            </div>
+            <ul class="bullets">
+                <li>Accelerated MVP delivery for cross-platform startup products, establishing maintainable application foundations with Provider and GetX state management.</li>
+                <li>Executed platform migrations and offline-first data caching strategies to keep core workflows reliable in low-connectivity environments.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Selected Technical Projects</h2>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div><span class="entry-title">TravMed – Medical Travel Hub</span></div>
+                <div class="entry-stack">Flutter · iOS &amp; Android · WebSockets · REST APIs</div>
+            </div>
+            <ul class="bullets">
+                <li>Built a real-time medical tourism platform connecting international patients with healthcare providers via WebSockets, REST APIs, and secure appointment scheduling.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div><span class="entry-title">Flip – Decentralized Web3 &amp; Digital Banking</span></div>
+                <div class="entry-stack">Flutter · Web3 · DeFi · SQLCipher · KeyStore</div>
+            </div>
+            <ul class="bullets">
+                <li>Engineered a decentralized finance (DeFi) and digital banking platform handling secure asset transactions, Web3 wallet creation, and encrypted local persistence (SQLCipher/KeyStore).</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div><span class="entry-title">Muslim Book – Global Utility</span></div>
+                <div class="entry-stack">Flutter · Android · Location Services · Background Tasks</div>
+            </div>
+            <ul class="bullets">
+                <li>Scaled client architecture to <strong>1M+ active global users</strong> while reducing battery consumption by <strong>15%</strong> through optimized background task scheduling and location-based geometric calculations.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div><span class="entry-title">ALMO – English E-Learning Application</span></div>
+                <div class="entry-stack">Flutter · iOS &amp; Android · STT / TTS · Local State</div>
+            </div>
+            <ul class="bullets">
+                <li>Developed an interactive language-learning platform integrating Speech-to-Text (STT) and Text-to-Speech (TTS) modules for real-time pronunciation assessment and structured proficiency exams.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div>
+                    <span class="entry-title">Clean Architecture &amp; TDD Demo</span>
+                    (<a href="https://github.com/amrabdelrhman423/Clean-Architecture-Project-with-TDD-Approach">GitHub</a>)
+                </div>
+                <div class="entry-stack">Flutter · Clean Architecture · SOLID · BLoC · TDD</div>
+            </div>
+            <ul class="bullets">
+                <li>Created a reference architecture demonstrating Clean Architecture layers, SOLID principles, BLoC state management, and comprehensive Test-Driven Development.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Education &amp; Training</h2>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div><span class="entry-title">Intensive Cross-Platform Development Track</span> <span class="entry-org">| Information Technology Institute (ITI)</span></div>
+                <div class="entry-date">2020 – 2021</div>
+            </div>
+            <ul class="bullets">
+                <li>Focused on deep software engineering principles, advanced state management patterns, SOLID design principles, and multi-platform native integrations.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div><span class="entry-title">Bachelor’s Degree in Computer Science</span> <span class="entry-org">| Mansoura University, Mansoura, Egypt</span></div>
+                <div class="entry-date">2016 – 2020</div>
+            </div>
+            <ul class="bullets">
+                <li>Relevant Coursework: Software Engineering, Data Structures &amp; Algorithms, Mobile Application Engineering, Database Management Systems, System Architecture.</li>
+            </ul>
+        </div>
+    </section>
+</body>
+</html>

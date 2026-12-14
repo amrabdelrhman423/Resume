@@ -1,125 +1,216 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amr Abdelrhman | Senior Mobile & Software Engineer (AI Native)</title>
-    <meta name="description" content="Senior Mobile & Software Engineer (AI Native) with 5+ years of experience specializing in Flutter, Dart, Kotlin, Swift, AI integration, Clean Architecture, and high-performance cross-platform development.">
+    <title>Amr Abdelrhman | Software Engineer — Mobile &amp; Full-Stack</title>
+    <meta name="description" content="Software Engineer with 5+ years building scalable mobile apps, backend services, cloud deployments, and AI-powered features. Flutter, Kotlin, Swift, Node.js, SQL/MongoDB, Docker, AWS/GCP, Gemini &amp; RAG.">
+    <meta name="color-scheme" content="dark light">
     <link rel="shortcut icon" href="Images/Capture.ico" type="image/x-icon">
 
-    <!-- Google Fonts -->
+    <!-- Prevent theme flash before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('portfolio-theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Google Fonts: Space Grotesk + Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- FontAwesome 6 Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Custom CSS -->
+    <!-- Design System & Styles -->
     <link rel="stylesheet" href="Css/style.css">
-
-    <!-- MixItUp & ScrollReveal Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mixitup/3.3.1/mixitup.min.js"></script>
-    <script src="https://unpkg.com/scrollreveal"></script>
 </head>
 
 <body>
-    <!-- Scroll Progress Bar -->
-    <div class="scroll-progress-bar" id="scrollProgress"></div>
+    <!-- Skip Navigation Link (WCAG 2.2) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Loading Overlay -->
-    <div class="loading-layer" id="loading">
-        <div class="spinner-glow"></div>
-    </div>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress" role="presentation" aria-hidden="true"></div>
 
     <!-- Navigation Header -->
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
-        <div class="container">
-            <a class="navbar-brand-custom" href="#home">
-                <div class="brand-badge">A</div>
-                <span>Amr Abdelrhman</span>
+    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <div class="container nav-inner">
+            <a class="nav-brand" href="#home" aria-label="Amr Abdelrhman — Back to top">
+                <span class="brand-mark" aria-hidden="true">AA</span>
+                <span class="brand-name">Amr Abdelrhman</span>
             </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
-                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-                <i class="fas fa-bars text-light fs-4"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarContent">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
-                    <li class="nav-item">
-                        <a class="nav-link nav-link-custom active" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav-link-custom" href="#about">About & Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav-link-custom" href="#experience">Experience</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav-link-custom" href="#projects">Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav-link-custom" href="#education">Education</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav-link-custom" href="#contact">Contact</a>
-                    </li>
-                </ul>
+
+            <div class="nav-links-desktop" role="list">
+                <a class="nav-link active" href="#home" role="listitem">Home</a>
+                <a class="nav-link" href="#services" role="listitem">Services</a>
+                <a class="nav-link" href="#about" role="listitem">Skills</a>
+                <a class="nav-link" href="#experience" role="listitem">Experience</a>
+                <a class="nav-link" href="#projects" role="listitem">Projects</a>
+                <a class="nav-link" href="#education" role="listitem">Education</a>
+                <a class="nav-link" href="#contact" role="listitem">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false" title="Toggle color theme">
+                    <!-- Sun icon (shown in dark mode) -->
+                    <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <a href="PDF/Amr-AbdeLrhmanCV.pdf" target="_blank" rel="noopener noreferrer" download class="btn btn-sm btn-primary nav-cv-btn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Resume</span>
+                </a>
+
+                <button type="button" class="icon-btn nav-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+                    <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                    <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <div class="container mobile-drawer-inner">
+                <a class="mobile-nav-link active" href="#home">Home</a>
+                <a class="mobile-nav-link" href="#services">Services</a>
+                <a class="mobile-nav-link" href="#about">Skills</a>
+                <a class="mobile-nav-link" href="#experience">Experience</a>
+                <a class="mobile-nav-link" href="#projects">Projects</a>
+                <a class="mobile-nav-link" href="#education">Education</a>
+                <a class="mobile-nav-link" href="#contact">Contact</a>
+                <div class="mobile-drawer-footer">
+                    <a href="PDF/Amr-AbdeLrhmanCV.pdf" target="_blank" rel="noopener noreferrer" download class="btn btn-primary btn-full">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Download CV (PDF)</span>
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <header class="hero-section" id="home">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-7 hero-content-col">
-                    <div class="status-badge">
-                        <span class="status-dot"></span>
-                        <span>Open for Senior Mobile & AI-Native Architecture Roles</span>
-                    </div>
-                    <h1 class="hero-title">
-                        Building High-Impact <br>
-                        <span class="hero-gradient-text">Mobile & AI Products</span>
-                    </h1>
-                    <h2 class="hero-subtitle">Senior Mobile & Software Engineer (AI Native)</h2>
-                    <p class="hero-description">
-                        Specializing in high-performance cross-platform development using Flutter & Dart, complemented by native Android (Kotlin/Java) and iOS (Swift) expertise. Engineering secure, large-scale architectures across fintech, Web3, and EdTech.
-                    </p>
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <div class="status-pill">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>Open to Software Engineering Roles &middot; Mobile &middot; Backend &middot; AI</span>
+                </div>
 
-                    <div class="hero-cta-group">
-                        <a href="PDF/Amr-AbdeLrhmanCV.pdf" target="_blank" download class="btn-primary-custom">
-                            <i class="fas fa-file-download"></i> Download CV (PDF)
-                        </a>
-                        <a href="#contact" class="btn-outline-custom">
-                            <i class="fas fa-paper-plane"></i> Get In Touch
-                        </a>
-                    </div>
+                <h1 class="hero-title">
+                    I Build Scalable
+                    <span class="hero-accent-line">
+                        <span class="rotating-text" id="rotatingText">Mobile Apps</span>
+                    </span>
+                </h1>
 
-                    <div class="hero-stats">
-                        <div class="stat-item">
-                            <h3>5+ Years</h3>
-                            <p>Professional Exp.</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>1M+ Active</h3>
-                            <p>App User Base</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>Cross-Platform</h3>
-                            <p>Flutter & Native</p>
-                        </div>
+                <p class="hero-role">Software Engineer &mdash; Mobile &amp; Full-Stack</p>
+
+                <p class="hero-description">
+                    Software Engineer with 5+ years of experience shipping secure, high-scale products end to end &mdash; from cross-platform mobile apps (Flutter, Kotlin, Swift) to Node.js services, SQL/MongoDB data layers, Dockerized cloud deployments on AWS &amp; GCP, and AI features powered by Gemini APIs &amp; RAG.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="PDF/Amr-AbdeLrhmanCV.pdf" target="_blank" rel="noopener noreferrer" download class="btn btn-primary btn-lg">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Download CV (PDF)</span>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary btn-lg">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>Get In Touch</span>
+                    </a>
+                    <div class="hero-social-inline">
+                        <a href="https://github.com/amrabdelrhman423" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub Profile" title="GitHub">
+                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/amr-abdelrhman-7891aa17b/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn Profile" title="LinkedIn">
+                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                            </svg>
+                        </a>
                     </div>
                 </div>
 
-                <div class="col-lg-5 hero-avatar-col">
-                    <div class="hero-avatar-wrapper">
-                        <div class="hero-avatar-glow"></div>
-                        <div class="hero-avatar-card">
-                            <img src="Images/profile.png" alt="Amr Abdelrhman" class="hero-avatar-img">
+                <!-- Key Impact Metrics Strip -->
+                <dl class="hero-stats" aria-label="Key career highlights">
+                    <div class="stat-card">
+                        <dt class="stat-label">Engineering Exp.</dt>
+                        <dd class="stat-value">5+ <span class="stat-unit">Years</span></dd>
+                    </div>
+                    <div class="stat-card">
+                        <dt class="stat-label">On Products Built</dt>
+                        <dd class="stat-value">1M+ <span class="stat-unit">Users</span></dd>
+                    </div>
+                    <div class="stat-card">
+                        <dt class="stat-label">Shipped to Prod</dt>
+                        <dd class="stat-value">8+ <span class="stat-unit">Products</span></dd>
+                    </div>
+                    <div class="stat-card">
+                        <dt class="stat-label">Design System</dt>
+                        <dd class="stat-value">30% <span class="stat-unit">Faster</span></dd>
+                    </div>
+                </dl>
+            </div>
+
+            <!-- Precision Circular Portrait Panel -->
+            <div class="hero-visual reveal">
+                <div class="portrait-stage">
+                    <div class="portrait-ring-outer" aria-hidden="true"></div>
+                    <div class="portrait-ring-inner">
+                        <img src="Images/profile.png" alt="Portrait of Amr Abdelrhman, Software Engineer" class="portrait-img" width="320" height="320" fetchpriority="high">
+                    </div>
+                    <div class="portrait-meta-card">
+                        <div class="portrait-meta-row">
+                            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Cairo, Egypt &middot; Remote Ready</span>
+                        </div>
+                        <div class="portrait-stack-pills" aria-label="Core stack">
+                            <span class="mono-pill">Flutter</span>
+                            <span class="mono-pill">Node.js</span>
+                            <span class="mono-pill">AWS / GCP</span>
+                            <span class="mono-pill">Gemini AI</span>
                         </div>
                     </div>
                 </div>
@@ -127,450 +218,859 @@
         </div>
     </header>
 
-    <main>
-        <!-- About & Technical Competencies -->
-        <section class="section-padding" id="about">
+    <main id="main-content">
+        <!-- 01. Capabilities / What I Do -->
+        <section class="section section-alt" id="services" aria-labelledby="services-heading">
             <div class="container">
-                <div class="text-center section-header">
-                    <span class="section-tag"><i class="fas fa-microchip"></i> Expertise</span>
-                    <h2 class="section-title">Technical Core Competencies</h2>
-                    <p class="section-subtitle">A comprehensive breakdown of engineering domain knowledge, frameworks, and modern architecture patterns.</p>
+                <div class="section-header reveal">
+                    <div class="section-eyebrow">
+                        <span class="section-index" aria-hidden="true">01</span>
+                        <span>Capabilities</span>
+                    </div>
+                    <h2 class="section-title" id="services-heading">What I Do</h2>
+                    <p class="section-subtitle">End-to-end software engineering from mobile interfaces and backend APIs to cloud infrastructure and AI integration.</p>
                 </div>
 
-                <div class="row g-4">
-                    <!-- Languages & Frameworks -->
-                    <div class="col-md-6 col-lg-4">
-                        <div class="glass-card skill-card">
-                            <div class="skill-category-title">
-                                <div class="skill-category-icon"><i class="fas fa-code"></i></div>
-                                <span>Languages & SDKs</span>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag"><i class="fab fa-flutter me-1"></i> Dart</span>
-                                <span class="skill-tag"><i class="fab fa-android me-1"></i> Kotlin</span>
-                                <span class="skill-tag"><i class="fab fa-java me-1"></i> Java</span>
-                                <span class="skill-tag"><i class="fab fa-apple me-1"></i> Swift</span>
-                                <span class="skill-tag">Flutter SDK</span>
-                                <span class="skill-tag">Android SDK</span>
-                                <span class="skill-tag">iOS SDK</span>
-                            </div>
+                <div class="grid-4">
+                    <article class="card service-card reveal">
+                        <div class="card-icon">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
                         </div>
-                    </div>
+                        <h3 class="card-title">Mobile Engineering</h3>
+                        <p class="card-desc">Cross-platform Flutter and native Android/iOS apps built with Clean Architecture, modular Design Systems, and 1M+ user scale.</p>
+                    </article>
 
-                    <!-- Architecture & Design -->
-                    <div class="col-md-6 col-lg-4">
-                        <div class="glass-card skill-card">
-                            <div class="skill-category-title">
-                                <div class="skill-category-icon"><i class="fas fa-sitemap"></i></div>
-                                <span>Architecture & Design</span>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Mobile System Design</span>
-                                <span class="skill-tag">Clean Architecture</span>
-                                <span class="skill-tag">SOLID Principles</span>
-                                <span class="skill-tag">Repository Pattern</span>
-                                <span class="skill-tag">Design Systems</span>
-                                <span class="skill-tag">Modular Architecture</span>
-                            </div>
+                    <article class="card service-card reveal">
+                        <div class="card-icon">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                                <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                                <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+                                <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+                            </svg>
                         </div>
-                    </div>
+                        <h3 class="card-title">Backend &amp; APIs</h3>
+                        <p class="card-desc">Scalable Node.js services, REST APIs, real-time WebSockets, and reliable SQL &amp; MongoDB data modeling for production platforms.</p>
+                    </article>
 
-                    <!-- State Management -->
-                    <div class="col-md-6 col-lg-4">
-                        <div class="glass-card skill-card">
-                            <div class="skill-category-title">
-                                <div class="skill-category-icon"><i class="fas fa-stream"></i></div>
-                                <span>State Management</span>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">BLoC / Cubit</span>
-                                <span class="skill-tag">RxDart</span>
-                                <span class="skill-tag">Provider</span>
-                                <span class="skill-tag">GetX</span>
-                                <span class="skill-tag">Reactive Programming</span>
-                            </div>
+                    <article class="card service-card reveal">
+                        <div class="card-icon">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                            </svg>
                         </div>
-                    </div>
+                        <h3 class="card-title">Cloud &amp; DevOps</h3>
+                        <p class="card-desc">Containerized services with Docker, cloud deployments on AWS &amp; GCP, and automated CI/CD pipelines powered by GitHub Actions.</p>
+                    </article>
 
-                    <!-- Methodologies -->
-                    <div class="col-md-6 col-lg-4">
-                        <div class="glass-card skill-card">
-                            <div class="skill-category-title">
-                                <div class="skill-category-icon"><i class="fas fa-tasks"></i></div>
-                                <span>Methodologies</span>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Test-Driven Dev (TDD)</span>
-                                <span class="skill-tag">Domain-Driven Design (DDD)</span>
-                                <span class="skill-tag">Specification-Driven (SDD)</span>
-                                <span class="skill-tag">Agile / Scrum</span>
-                            </div>
+                    <article class="card service-card reveal">
+                        <div class="card-icon">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v1a3 3 0 0 1-1.5 2.6V16a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4v-2.4A3 3 0 0 1 5 11v-1a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z"></path>
+                                <path d="M12 2v18"></path>
+                            </svg>
                         </div>
-                    </div>
-
-                    <!-- Backend, Cloud & Security -->
-                    <div class="col-md-6 col-lg-4">
-                        <div class="glass-card skill-card">
-                            <div class="skill-category-title">
-                                <div class="skill-category-icon"><i class="fas fa-shield-alt"></i></div>
-                                <span>Backend, Security & Web3</span>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">REST APIs & Dio</span>
-                                <span class="skill-tag">WebSockets</span>
-                                <span class="skill-tag">Firebase & FCM</span>
-                                <span class="skill-tag">KeyStore / Keychain</span>
-                                <span class="skill-tag">SQLCipher</span>
-                                <span class="skill-tag">Web3 Protocols</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- DevOps & Tools -->
-                    <div class="col-md-6 col-lg-4">
-                        <div class="glass-card skill-card">
-                            <div class="skill-category-title">
-                                <div class="skill-category-icon"><i class="fas fa-tools"></i></div>
-                                <span>DevOps & Tools</span>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">CI/CD Pipelines</span>
-                                <span class="skill-tag">GitHub Actions</span>
-                                <span class="skill-tag">GetIt DI</span>
-                                <span class="skill-tag">Git Flow</span>
-                                <span class="skill-tag">App Store Connect</span>
-                                <span class="skill-tag">Google Play Console</span>
-                            </div>
-                        </div>
-                    </div>
+                        <h3 class="card-title">AI Integration</h3>
+                        <p class="card-desc">Intelligent product workflows powered by Gemini APIs and Retrieval-Augmented Generation (RAG) integrated into real user experiences.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Professional Experience -->
-        <section class="section-padding" id="experience" style="background: rgba(17, 24, 39, 0.4);">
+        <!-- 02. Technical Core Competencies -->
+        <section class="section" id="about" aria-labelledby="skills-heading">
             <div class="container">
-                <div class="text-center section-header">
-                    <span class="section-tag"><i class="fas fa-briefcase"></i> Career Journey</span>
-                    <h2 class="section-title">Work Experience</h2>
-                    <p class="section-subtitle">Demonstrated success engineering high-security digital banking, laboratory automation, and startup products.</p>
+                <div class="section-header reveal">
+                    <div class="section-eyebrow">
+                        <span class="section-index" aria-hidden="true">02</span>
+                        <span>Expertise</span>
+                    </div>
+                    <h2 class="section-title" id="skills-heading">Technical Core Competencies</h2>
+                    <p class="section-subtitle">End-to-end engineering across mobile, backend, cloud, and AI.</p>
                 </div>
 
-                <div class="row justify-content-center">
-                    <div class="col-lg-10">
-                        <div class="timeline">
-                            <!-- Systel Telecom -->
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="glass-card">
-                                    <span class="timeline-date">2022 – Present</span>
+                <div class="grid-3">
+                    <!-- Languages -->
+                    <article class="card skill-card reveal">
+                        <div class="skill-card-head">
+                            <div class="skill-title-group">
+                                <div class="skill-icon">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="16 18 22 12 16 6"></polyline>
+                                        <polyline points="8 6 2 12 8 18"></polyline>
+                                    </svg>
+                                </div>
+                                <h3 class="skill-category-name">Languages</h3>
+                            </div>
+                            <span class="skill-count" aria-hidden="true">06</span>
+                        </div>
+                        <ul class="tag-list">
+                            <li class="tag-chip">Dart</li>
+                            <li class="tag-chip">Kotlin</li>
+                            <li class="tag-chip">Swift</li>
+                            <li class="tag-chip">Java</li>
+                            <li class="tag-chip">JavaScript</li>
+                            <li class="tag-chip">SQL</li>
+                        </ul>
+                    </article>
+
+                    <!-- Mobile Engineering -->
+                    <article class="card skill-card reveal">
+                        <div class="skill-card-head">
+                            <div class="skill-title-group">
+                                <div class="skill-icon">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                    </svg>
+                                </div>
+                                <h3 class="skill-category-name">Mobile Engineering</h3>
+                            </div>
+                            <span class="skill-count" aria-hidden="true">06</span>
+                        </div>
+                        <ul class="tag-list">
+                            <li class="tag-chip">Flutter SDK</li>
+                            <li class="tag-chip">Android SDK</li>
+                            <li class="tag-chip">iOS SDK</li>
+                            <li class="tag-chip">BLoC / Cubit</li>
+                            <li class="tag-chip">RxDart</li>
+                            <li class="tag-chip">Provider / GetX</li>
+                        </ul>
+                    </article>
+
+                    <!-- Backend & Databases -->
+                    <article class="card skill-card reveal">
+                        <div class="skill-card-head">
+                            <div class="skill-title-group">
+                                <div class="skill-icon">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="skill-category-name">Backend &amp; Databases</h3>
+                            </div>
+                            <span class="skill-count" aria-hidden="true">07</span>
+                        </div>
+                        <ul class="tag-list">
+                            <li class="tag-chip">Node.js</li>
+                            <li class="tag-chip">REST APIs &amp; Dio</li>
+                            <li class="tag-chip">WebSockets</li>
+                            <li class="tag-chip">SQL</li>
+                            <li class="tag-chip">MongoDB</li>
+                            <li class="tag-chip">Firebase &amp; FCM</li>
+                            <li class="tag-chip">SQLCipher</li>
+                        </ul>
+                    </article>
+
+                    <!-- Cloud & DevOps -->
+                    <article class="card skill-card reveal">
+                        <div class="skill-card-head">
+                            <div class="skill-title-group">
+                                <div class="skill-icon">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="skill-category-name">Cloud &amp; DevOps</h3>
+                            </div>
+                            <span class="skill-count" aria-hidden="true">07</span>
+                        </div>
+                        <ul class="tag-list">
+                            <li class="tag-chip">Docker</li>
+                            <li class="tag-chip">AWS</li>
+                            <li class="tag-chip">GCP</li>
+                            <li class="tag-chip">GitHub Actions</li>
+                            <li class="tag-chip">CI/CD Pipelines</li>
+                            <li class="tag-chip">Git Flow</li>
+                            <li class="tag-chip">App Store &amp; Play Console</li>
+                        </ul>
+                    </article>
+
+                    <!-- AI & Data -->
+                    <article class="card skill-card reveal">
+                        <div class="skill-card-head">
+                            <div class="skill-title-group">
+                                <div class="skill-icon">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="skill-category-name">AI &amp; Security</h3>
+                            </div>
+                            <span class="skill-count" aria-hidden="true">06</span>
+                        </div>
+                        <ul class="tag-list">
+                            <li class="tag-chip">Gemini API</li>
+                            <li class="tag-chip">RAG</li>
+                            <li class="tag-chip">LLM Integration</li>
+                            <li class="tag-chip">Speech-to-Text / TTS</li>
+                            <li class="tag-chip">KeyStore / Keychain</li>
+                            <li class="tag-chip">Web3 Protocols</li>
+                        </ul>
+                    </article>
+
+                    <!-- Architecture & Practices -->
+                    <article class="card skill-card reveal">
+                        <div class="skill-card-head">
+                            <div class="skill-title-group">
+                                <div class="skill-icon">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                        <polyline points="2 17 12 22 22 17"></polyline>
+                                        <polyline points="2 12 12 17 22 12"></polyline>
+                                    </svg>
+                                </div>
+                                <h3 class="skill-category-name">Architecture &amp; Practices</h3>
+                            </div>
+                            <span class="skill-count" aria-hidden="true">07</span>
+                        </div>
+                        <ul class="tag-list">
+                            <li class="tag-chip">System Design</li>
+                            <li class="tag-chip">Clean Architecture</li>
+                            <li class="tag-chip">SOLID Principles</li>
+                            <li class="tag-chip">Domain-Driven Design</li>
+                            <li class="tag-chip">Test-Driven Dev (TDD)</li>
+                            <li class="tag-chip">Design Systems</li>
+                            <li class="tag-chip">Agile / Scrum</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. Professional Experience -->
+        <section class="section section-alt" id="experience" aria-labelledby="experience-heading">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-eyebrow">
+                        <span class="section-index" aria-hidden="true">03</span>
+                        <span>Career Journey</span>
+                    </div>
+                    <h2 class="section-title" id="experience-heading">Work Experience</h2>
+                    <p class="section-subtitle">Building secure, scalable software for digital banking, healthcare, EdTech, and startups.</p>
+                </div>
+
+                <div class="timeline">
+                    <!-- Systel Telecom -->
+                    <article class="timeline-item timeline-item-current reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="card timeline-card">
+                            <div class="timeline-head">
+                                <div>
                                     <h3 class="timeline-role">Senior Mobile Application Developer</h3>
-                                    <div class="timeline-company"><i class="fas fa-building me-2"></i>Systel Telecom (Digital Secure Systems)</div>
-                                    <ul class="timeline-bullets">
-                                        <li>Architected and developed core modules for a high-security, large-scale digital banking application using Flutter, implementing Clean Architecture for improved maintainability and testing.</li>
-                                        <li>Spearheaded a Design System initiative, engineering a modular UI component library that accelerated cross-functional feature delivery timelines by 30%.</li>
-                                        <li>Optimized application state and reactive data flow using BLoC/Cubit and RxDart, ensuring fluid UI performance and efficient handling of high-frequency data payloads.</li>
-                                        <li>Drove high engineering standards by enforcing SOLID principles, dependency injection, and comprehensive Test-Driven Development (TDD), significantly reducing production defects.</li>
-                                        <li>Implemented automated CI/CD workflows using GitHub Actions to streamline testing and deployment processes across iOS and Android platforms.</li>
-                                    </ul>
+                                    <p class="timeline-company">
+                                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M3 21h18"></path>
+                                            <path d="M5 21V7l8-4v18"></path>
+                                            <path d="M19 21V11l-6-4"></path>
+                                        </svg>
+                                        <span>Systel Telecom (Digital Secure Systems)</span>
+                                    </p>
                                 </div>
+                                <span class="date-badge date-badge-current">2022 &ndash; Present</span>
                             </div>
 
-                            <!-- RepoTec -->
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="glass-card">
-                                    <span class="timeline-date">2021 – 2022</span>
-                                    <h3 class="timeline-role">Mobile Application Developer</h3>
-                                    <div class="timeline-company"><i class="fas fa-building me-2"></i>RepoTec</div>
-                                    <ul class="timeline-bullets">
-                                        <li>Delivered production-ready Android and iOS applications tailored for complex laboratory tracking and reporting workflows, meeting stringent client requirements.</li>
-                                        <li>Engineered high-performance networking layers integrating with secure REST APIs using Dio and custom interceptors, improving data fetch reliability and error handling.</li>
-                                        <li>Translated complex Figma UI/UX designs into pixel-perfect, highly responsive layouts with smooth animations, enhancing overall user engagement.</li>
-                                    </ul>
-                                </div>
-                            </div>
+                            <ul class="timeline-bullets">
+                                <li>Architected core modules of a high-security, large-scale digital banking platform, applying Clean Architecture, SOLID principles, and Test-Driven Development (TDD) to improve maintainability and reduce production defects.</li>
+                                <li>Spearheaded a modular UI Design System initiative that accelerated cross-functional feature delivery timelines by <strong>30%</strong>.</li>
+                                <li>Engineered backend services with Node.js, modeled SQL and MongoDB data layers, and containerized deployments using Docker on AWS and GCP.</li>
+                                <li>Integrated AI-powered features using Gemini APIs and RAG workflows alongside reactive client state management (BLoC/Cubit, RxDart) for high-frequency data handling.</li>
+                                <li>Built automated CI/CD pipelines with GitHub Actions to streamline testing and multi-platform releases across iOS and Android.</li>
+                            </ul>
 
-                            <!-- Fritill -->
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="glass-card">
-                                    <span class="timeline-date">2020</span>
-                                    <h3 class="timeline-role">Flutter Developer (Part-Time / Contract)</h3>
-                                    <div class="timeline-company"><i class="fas fa-building me-2"></i>Fritill</div>
-                                    <ul class="timeline-bullets">
-                                        <li>Accelerated MVP development for cross-platform startup products, establishing scalable foundations using Provider and GetX state management.</li>
-                                        <li>Facilitated successful platform migrations and implemented reliable offline data caching strategies, significantly improving user experience in low-connectivity environments.</li>
-                                    </ul>
-                                </div>
-                            </div>
+                            <ul class="tech-list timeline-tech" aria-label="Technologies used">
+                                <li class="tech-tag">Flutter</li>
+                                <li class="tech-tag">Dart</li>
+                                <li class="tech-tag">Node.js</li>
+                                <li class="tech-tag">SQL / MongoDB</li>
+                                <li class="tech-tag">Docker</li>
+                                <li class="tech-tag">AWS / GCP</li>
+                                <li class="tech-tag">Gemini &amp; RAG</li>
+                                <li class="tech-tag">GitHub Actions</li>
+                            </ul>
                         </div>
-                    </div>
+                    </article>
+
+                    <!-- RepoTec -->
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="card timeline-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <h3 class="timeline-role">Mobile Application Developer</h3>
+                                    <p class="timeline-company">
+                                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M3 21h18"></path>
+                                            <path d="M5 21V7l8-4v18"></path>
+                                            <path d="M19 21V11l-6-4"></path>
+                                        </svg>
+                                        <span>RepoTec</span>
+                                    </p>
+                                </div>
+                                <span class="date-badge">2021 &ndash; 2022</span>
+                            </div>
+
+                            <ul class="timeline-bullets">
+                                <li>Delivered production-ready Android and iOS applications supporting complex laboratory tracking and reporting workflows under strict client reliability requirements.</li>
+                                <li>Engineered resilient networking layers and REST API integrations with Dio and custom interceptors, improving data fetch reliability and error handling.</li>
+                                <li>Translated complex Figma specifications into responsive, pixel-perfect layouts with smooth animations and consistent cross-platform behavior.</li>
+                            </ul>
+
+                            <ul class="tech-list timeline-tech" aria-label="Technologies used">
+                                <li class="tech-tag">Flutter</li>
+                                <li class="tech-tag">REST APIs</li>
+                                <li class="tech-tag">Dio</li>
+                                <li class="tech-tag">iOS / Android</li>
+                                <li class="tech-tag">Figma</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Fritill -->
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="card timeline-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <h3 class="timeline-role">Flutter Developer (Part-Time / Contract)</h3>
+                                    <p class="timeline-company">
+                                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M3 21h18"></path>
+                                            <path d="M5 21V7l8-4v18"></path>
+                                            <path d="M19 21V11l-6-4"></path>
+                                        </svg>
+                                        <span>Fritill</span>
+                                    </p>
+                                </div>
+                                <span class="date-badge">2020</span>
+                            </div>
+
+                            <ul class="timeline-bullets">
+                                <li>Accelerated MVP delivery for cross-platform startup products, establishing maintainable application foundations with Provider and GetX state management.</li>
+                                <li>Executed platform migrations and offline-first data caching strategies to keep core workflows reliable in low-connectivity environments.</li>
+                            </ul>
+
+                            <ul class="tech-list timeline-tech" aria-label="Technologies used">
+                                <li class="tech-tag">Flutter</li>
+                                <li class="tech-tag">Dart</li>
+                                <li class="tech-tag">Provider</li>
+                                <li class="tech-tag">GetX</li>
+                                <li class="tech-tag">Offline Caching</li>
+                            </ul>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Selected Technical Projects -->
-        <section class="section-padding" id="projects">
+        <!-- 04. Selected Technical Projects -->
+        <section class="section" id="projects" aria-labelledby="projects-heading">
             <div class="container">
-                <div class="text-center section-header">
-                    <span class="section-tag"><i class="fas fa-cubes"></i> Portfolio</span>
-                    <h2 class="section-title">Selected Technical Projects</h2>
-                    <p class="section-subtitle">Showcasing production applications across Fintech, Web3, Healthcare, and Scaled Global Utilities.</p>
+                <div class="section-header reveal">
+                    <div class="section-eyebrow">
+                        <span class="section-index" aria-hidden="true">04</span>
+                        <span>Portfolio</span>
+                    </div>
+                    <h2 class="section-title" id="projects-heading">Selected Technical Projects</h2>
+                    <p class="section-subtitle">Production software across Fintech, Web3, Healthcare, EdTech, and global-scale utilities.</p>
                 </div>
 
-                <!-- MixItUp Filter Controls -->
-                <div class="project-filters">
-                    <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
-                    <button type="button" class="filter-btn" data-filter=".mobile-apps">Mobile Apps</button>
-                    <button type="button" class="filter-btn" data-filter=".web3-fintech">Web3 & Fintech</button>
-                    <button type="button" class="filter-btn" data-filter=".open-source">Architecture & Open Source</button>
+                <!-- Accessible Filter Controls -->
+                <div class="filter-bar reveal" role="group" aria-label="Filter projects by category">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+                        All Projects <span class="filter-count">8</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="mobile-apps" aria-pressed="false">
+                        Mobile <span class="filter-count">5</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="web3-fintech" aria-pressed="false">
+                        Web3 &amp; Fintech <span class="filter-count">1</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="open-source" aria-pressed="false">
+                        Architecture &amp; Open Source <span class="filter-count">2</span>
+                    </button>
                 </div>
+
+                <p class="sr-only" id="filterStatus" aria-live="polite"></p>
 
                 <!-- Projects Grid -->
-                <div class="row g-4" id="mixit-container">
-                    <!-- TravMed -->
-                    <div class="col-md-6 col-lg-4 project-item mobile-apps">
-                        <div class="glass-card project-card">
-                            <div class="project-header">
-                                <div class="project-icon-badge"><i class="fas fa-hospital-user"></i></div>
-                                <div class="project-links">
-                                    <a href="https://apps.apple.com/us/app/travmed/id6761826835" target="_blank" class="project-link-icon" title="App Store"><i class="fab fa-app-store-ios"></i></a>
-                                    <a href="https://play.google.com/store/apps/details?id=com.ds.travmed&hl=en" target="_blank" class="project-link-icon" title="Google Play"><i class="fab fa-google-play"></i></a>
-                                    <a href="https://www.youtube.com/watch?v=i2RjNPmrqf8" target="_blank" class="project-link-icon" title="YouTube Video"><i class="fab fa-youtube text-danger"></i></a>
+                <div class="grid-3 projects-grid" id="projectsGrid">
+                    <!-- Muslim Book (Flagship 1M+ Users) -->
+                    <article class="card project-card project-featured reveal" data-category="mobile-apps">
+                        <div class="project-top">
+                            <div class="project-badges">
+                                <div class="project-icon">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                                    </svg>
                                 </div>
+                                <span class="impact-pill">1M+ Active Users</span>
                             </div>
-                            <h3 class="project-title">TravMed – Medical Travel Hub</h3>
-                            <p class="project-desc">Medical tourism gateway connecting international patients with healthcare providers, featuring real-time communications via WebSockets and secure appointment scheduling.</p>
-                            <div class="project-tech-tags">
-                                <span class="project-tech-tag">Flutter</span>
-                                <span class="project-tech-tag">iOS / Android</span>
-                                <span class="project-tech-tag">WebSockets</span>
-                                <span class="project-tech-tag">REST APIs</span>
+                            <div class="project-links">
+                                <a href="https://play.google.com/store/apps/details?id=com.muslim_book.muslim_book" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View Muslim Book on Google Play" title="Google Play">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.488.234-.933.61-1.22zm1.422-.644L16.36 7.71l-2.86 2.86L5.032 1.17zm12.8 7.392l2.633 1.52c.713.412.713 1.424 0 1.836l-2.633 1.52-3.133-3.133 3.133-1.743zM5.032 22.83l8.468-9.4 2.86 2.86-11.328 6.54z"></path>
+                                    </svg>
+                                </a>
                             </div>
                         </div>
-                    </div>
+                        <span class="project-category">Global Utility &middot; Mobile</span>
+                        <h3 class="project-title">Muslim Book &ndash; Global Utility</h3>
+                        <p class="project-desc"><strong>1M+ active global users &middot; 15% battery reduction.</strong> Scaled client architecture with optimized background task scheduling and location-based geometric calculations.</p>
+                        <ul class="tech-list" aria-label="Technologies">
+                            <li class="tech-tag">1M+ Users</li>
+                            <li class="tech-tag">Flutter</li>
+                            <li class="tech-tag">Location Services</li>
+                            <li class="tech-tag">Optimization</li>
+                        </ul>
+                    </article>
+
+                    <!-- TravMed -->
+                    <article class="card project-card reveal" data-category="mobile-apps">
+                        <div class="project-top">
+                            <div class="project-badges">
+                                <div class="project-icon">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                    </svg>
+                                </div>
+                                <span class="impact-pill impact-pill-neutral">iOS &amp; Android</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://apps.apple.com/us/app/travmed/id6761826835" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View TravMed on Apple App Store" title="App Store">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.37 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.1.15-1.15 1.15.01 0-.31 1.88-.18 1.94 1.07.08 2.18-.55 2.85-1.37z"></path>
+                                    </svg>
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.ds.travmed&hl=en" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View TravMed on Google Play" title="Google Play">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.488.234-.933.61-1.22zm1.422-.644L16.36 7.71l-2.86 2.86L5.032 1.17zm12.8 7.392l2.633 1.52c.713.412.713 1.424 0 1.836l-2.633 1.52-3.133-3.133 3.133-1.743zM5.032 22.83l8.468-9.4 2.86 2.86-11.328 6.54z"></path>
+                                    </svg>
+                                </a>
+                                <a href="https://www.youtube.com/watch?v=i2RjNPmrqf8" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Watch TravMed demo video on YouTube" title="Demo Video">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.52V8.48L15.85 12l-6.1 3.52z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <span class="project-category">Healthcare &middot; Real-Time</span>
+                        <h3 class="project-title">TravMed &ndash; Medical Travel Hub</h3>
+                        <p class="project-desc">Real-time medical tourism platform connecting international patients with healthcare providers via WebSockets, REST APIs, and secure appointment scheduling.</p>
+                        <ul class="tech-list" aria-label="Technologies">
+                            <li class="tech-tag">Flutter</li>
+                            <li class="tech-tag">iOS / Android</li>
+                            <li class="tech-tag">WebSockets</li>
+                            <li class="tech-tag">REST APIs</li>
+                        </ul>
+                    </article>
 
                     <!-- Flip Web3 -->
-                    <div class="col-md-6 col-lg-4 project-item web3-fintech">
-                        <div class="glass-card project-card">
-                            <div class="project-header">
-                                <div class="project-icon-badge"><i class="fas fa-wallet"></i></div>
-                            </div>
-                            <h3 class="project-title">Flip – Web3 & Digital Banking</h3>
-                            <p class="project-desc">Decentralized finance (DeFi) application for secure asset transactions. Integrated Web3 protocols, digital wallet creation, and encrypted local storage (SQLCipher/KeyStore).</p>
-                            <div class="project-tech-tags">
-                                <span class="project-tech-tag">Flutter</span>
-                                <span class="project-tech-tag">Web3</span>
-                                <span class="project-tech-tag">DeFi</span>
-                                <span class="project-tech-tag">SQLCipher</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Muslim Book -->
-                    <div class="col-md-6 col-lg-4 project-item mobile-apps">
-                        <div class="glass-card project-card">
-                            <div class="project-header">
-                                <div class="project-icon-badge"><i class="fas fa-kaaba"></i></div>
-                                <div class="project-links">
-                                    <a href="https://play.google.com/store/apps/details?id=com.muslim_book.muslim_book" target="_blank" class="project-link-icon" title="Google Play"><i class="fab fa-google-play"></i></a>
+                    <article class="card project-card reveal" data-category="web3-fintech">
+                        <div class="project-top">
+                            <div class="project-badges">
+                                <div class="project-icon">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                                        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                                        <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                                    </svg>
                                 </div>
-                            </div>
-                            <h3 class="project-title">Muslim Book – Global Utility</h3>
-                            <p class="project-desc">Scaled mobile architecture to support <strong>over 1 million active global users</strong>, optimizing background resource utilization and battery consumption by 15% with location geometric calculations.</p>
-                            <div class="project-tech-tags">
-                                <span class="project-tech-tag">1M+ Users</span>
-                                <span class="project-tech-tag">Flutter</span>
-                                <span class="project-tech-tag">Location Services</span>
-                                <span class="project-tech-tag">Optimization</span>
+                                <span class="impact-pill impact-pill-neutral">Enterprise Security</span>
                             </div>
                         </div>
-                    </div>
+                        <span class="project-category">Web3 &amp; Digital Banking</span>
+                        <h3 class="project-title">Flip &ndash; Web3 &amp; Digital Banking</h3>
+                        <p class="project-desc">Decentralized finance (DeFi) and banking platform handling secure asset transactions, Web3 wallet creation, and encrypted local persistence (SQLCipher/KeyStore).</p>
+                        <ul class="tech-list" aria-label="Technologies">
+                            <li class="tech-tag">Flutter</li>
+                            <li class="tech-tag">Web3</li>
+                            <li class="tech-tag">DeFi</li>
+                            <li class="tech-tag">SQLCipher</li>
+                        </ul>
+                    </article>
 
                     <!-- ALMO -->
-                    <div class="col-md-6 col-lg-4 project-item mobile-apps">
-                        <div class="glass-card project-card">
-                            <div class="project-header">
-                                <div class="project-icon-badge"><i class="fas fa-language"></i></div>
-                                <div class="project-links">
-                                    <a href="https://apps.apple.com/us/app/almo/id6747324556" target="_blank" class="project-link-icon" title="App Store"><i class="fab fa-app-store-ios"></i></a>
-                                    <a href="https://play.google.com/store/apps/details?id=com.repoteq.almoapp&hl=en" target="_blank" class="project-link-icon" title="Google Play"><i class="fab fa-google-play"></i></a>
+                    <article class="card project-card reveal" data-category="mobile-apps">
+                        <div class="project-top">
+                            <div class="project-badges">
+                                <div class="project-icon">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m5 8 6 6"></path>
+                                        <path d="m4 14 6-6 2-3"></path>
+                                        <path d="M2 5h12"></path>
+                                        <path d="M7 2h1"></path>
+                                        <path d="m22 22-5-10-5 10"></path>
+                                        <path d="M14 18h6"></path>
+                                    </svg>
                                 </div>
                             </div>
-                            <h3 class="project-title">ALMO – E-Learning Application</h3>
-                            <p class="project-desc">Interactive language learning platform integrating advanced Speech-to-Text (STT) and Text-to-Speech (TTS) modules for real-time pronunciation assessment & examination tracking.</p>
-                            <div class="project-tech-tags">
-                                <span class="project-tech-tag">Flutter</span>
-                                <span class="project-tech-tag">STT / TTS</span>
-                                <span class="project-tech-tag">EdTech</span>
-                                <span class="project-tech-tag">Local State</span>
+                            <div class="project-links">
+                                <a href="https://apps.apple.com/us/app/almo/id6747324556" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View ALMO on Apple App Store" title="App Store">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.37 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.1.15-1.15 1.15.01 0-.31 1.88-.18 1.94 1.07.08 2.18-.55 2.85-1.37z"></path>
+                                    </svg>
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.repoteq.almoapp&hl=en" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View ALMO on Google Play" title="Google Play">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.488.234-.933.61-1.22zm1.422-.644L16.36 7.71l-2.86 2.86L5.032 1.17zm12.8 7.392l2.633 1.52c.713.412.713 1.424 0 1.836l-2.633 1.52-3.133-3.133 3.133-1.743zM5.032 22.83l8.468-9.4 2.86 2.86-11.328 6.54z"></path>
+                                    </svg>
+                                </a>
                             </div>
                         </div>
-                    </div>
+                        <span class="project-category">EdTech &middot; Speech AI</span>
+                        <h3 class="project-title">ALMO &ndash; E-Learning Application</h3>
+                        <p class="project-desc">Interactive language-learning platform combining Speech-to-Text (STT) and Text-to-Speech (TTS) pronunciation assessment with structured proficiency exams.</p>
+                        <ul class="tech-list" aria-label="Technologies">
+                            <li class="tech-tag">Flutter</li>
+                            <li class="tech-tag">STT / TTS</li>
+                            <li class="tech-tag">EdTech</li>
+                            <li class="tech-tag">Local State</li>
+                        </ul>
+                    </article>
 
                     <!-- Green Hills Pharmacy -->
-                    <div class="col-md-6 col-lg-4 project-item mobile-apps">
-                        <div class="glass-card project-card">
-                            <div class="project-header">
-                                <div class="project-icon-badge"><i class="fas fa-pills"></i></div>
-                                <div class="project-links">
-                                    <a href="https://apps.apple.com/us/app/green-hills-pharmacy-ad/id1611959729?platform=iphone" target="_blank" class="project-link-icon" title="App Store"><i class="fab fa-app-store-ios"></i></a>
-                                    <a href="https://play.google.com/store/apps/details?id=com.repoteq.greenhill" target="_blank" class="project-link-icon" title="Google Play"><i class="fab fa-google-play"></i></a>
+                    <article class="card project-card reveal" data-category="mobile-apps">
+                        <div class="project-top">
+                            <div class="project-badges">
+                                <div class="project-icon">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path>
+                                        <path d="m8.5 8.5 7 7"></path>
+                                    </svg>
                                 </div>
                             </div>
-                            <h3 class="project-title">Green Hills Pharmacy</h3>
-                            <p class="project-desc">Full-service 24/7 pharmacy ordering and delivery mobile application serving client branches across Abu Dhabi, UAE.</p>
-                            <div class="project-tech-tags">
-                                <span class="project-tech-tag">Flutter</span>
-                                <span class="project-tech-tag">App Store</span>
-                                <span class="project-tech-tag">Google Play</span>
+                            <div class="project-links">
+                                <a href="https://apps.apple.com/us/app/green-hills-pharmacy-ad/id1611959729?platform=iphone" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View Green Hills Pharmacy on Apple App Store" title="App Store">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.37 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.1.15-1.15 1.15.01 0-.31 1.88-.18 1.94 1.07.08 2.18-.55 2.85-1.37z"></path>
+                                    </svg>
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.repoteq.greenhill" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View Green Hills Pharmacy on Google Play" title="Google Play">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.488.234-.933.61-1.22zm1.422-.644L16.36 7.71l-2.86 2.86L5.032 1.17zm12.8 7.392l2.633 1.52c.713.412.713 1.424 0 1.836l-2.633 1.52-3.133-3.133 3.133-1.743zM5.032 22.83l8.468-9.4 2.86 2.86-11.328 6.54z"></path>
+                                    </svg>
+                                </a>
                             </div>
                         </div>
-                    </div>
+                        <span class="project-category">Healthcare Commerce &middot; UAE</span>
+                        <h3 class="project-title">Green Hills Pharmacy</h3>
+                        <p class="project-desc">24/7 pharmacy ordering and delivery platform serving client branches across Abu Dhabi, UAE on iOS and Android.</p>
+                        <ul class="tech-list" aria-label="Technologies">
+                            <li class="tech-tag">Flutter</li>
+                            <li class="tech-tag">App Store</li>
+                            <li class="tech-tag">Google Play</li>
+                        </ul>
+                    </article>
 
                     <!-- Targemly -->
-                    <div class="col-md-6 col-lg-4 project-item mobile-apps">
-                        <div class="glass-card project-card">
-                            <div class="project-header">
-                                <div class="project-icon-badge"><i class="fas fa-globe"></i></div>
-                                <div class="project-links">
-                                    <a href="https://play.google.com/store/apps/details?id=com.softzone.targemly" target="_blank" class="project-link-icon" title="Google Play"><i class="fab fa-google-play"></i></a>
+                    <article class="card project-card reveal" data-category="mobile-apps">
+                        <div class="project-top">
+                            <div class="project-badges">
+                                <div class="project-icon">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                    </svg>
                                 </div>
                             </div>
-                            <h3 class="project-title">Targemly – Human Translation</h3>
-                            <p class="project-desc">On-demand professional human translation platform connecting clients with expert academic translators worldwide.</p>
-                            <div class="project-tech-tags">
-                                <span class="project-tech-tag">Flutter</span>
-                                <span class="project-tech-tag">Google Play</span>
-                                <span class="project-tech-tag">REST API</span>
+                            <div class="project-links">
+                                <a href="https://play.google.com/store/apps/details?id=com.softzone.targemly" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View Targemly on Google Play" title="Google Play">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.488.234-.933.61-1.22zm1.422-.644L16.36 7.71l-2.86 2.86L5.032 1.17zm12.8 7.392l2.633 1.52c.713.412.713 1.424 0 1.836l-2.633 1.52-3.133-3.133 3.133-1.743zM5.032 22.83l8.468-9.4 2.86 2.86-11.328 6.54z"></path>
+                                    </svg>
+                                </a>
                             </div>
                         </div>
-                    </div>
+                        <span class="project-category">Marketplace &middot; Mobile</span>
+                        <h3 class="project-title">Targemly &ndash; Human Translation</h3>
+                        <p class="project-desc">On-demand human translation platform connecting clients with professional academic translators worldwide via REST APIs.</p>
+                        <ul class="tech-list" aria-label="Technologies">
+                            <li class="tech-tag">Flutter</li>
+                            <li class="tech-tag">Google Play</li>
+                            <li class="tech-tag">REST API</li>
+                        </ul>
+                    </article>
 
                     <!-- Clean Architecture TDD -->
-                    <div class="col-md-6 col-lg-4 project-item open-source">
-                        <div class="glass-card project-card">
-                            <div class="project-header">
-                                <div class="project-icon-badge"><i class="fas fa-layer-group"></i></div>
-                                <div class="project-links">
-                                    <a href="https://github.com/amrabdelrhman423/Clean-Architecture-Project-with-TDD-Approach" target="_blank" class="project-link-icon" title="GitHub Repo"><i class="fab fa-github"></i></a>
+                    <article class="card project-card reveal" data-category="open-source">
+                        <div class="project-top">
+                            <div class="project-badges">
+                                <div class="project-icon">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                        <polyline points="2 17 12 22 22 17"></polyline>
+                                        <polyline points="2 12 12 17 22 12"></polyline>
+                                    </svg>
                                 </div>
                             </div>
-                            <h3 class="project-title">Clean Architecture & TDD Demo</h3>
-                            <p class="project-desc">Production-grade reference implementation demonstrating Uncle Bob's Clean Architecture, SOLID principles, BLoC pattern, and Test-Driven Development in Flutter.</p>
-                            <div class="project-tech-tags">
-                                <span class="project-tech-tag">Clean Architecture</span>
-                                <span class="project-tech-tag">TDD</span>
-                                <span class="project-tech-tag">BLoC</span>
-                                <span class="project-tech-tag">SOLID</span>
+                            <div class="project-links">
+                                <a href="https://github.com/amrabdelrhman423/Clean-Architecture-Project-with-TDD-Approach" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View Clean Architecture and TDD Demo on GitHub" title="GitHub Repository">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+                                    </svg>
+                                </a>
                             </div>
                         </div>
-                    </div>
+                        <span class="project-category">Reference Architecture &middot; Open Source</span>
+                        <h3 class="project-title">Clean Architecture &amp; TDD Demo</h3>
+                        <p class="project-desc">Reference architecture demonstrating Clean Architecture layers, SOLID principles, BLoC state management, and Test-Driven Development.</p>
+                        <ul class="tech-list" aria-label="Technologies">
+                            <li class="tech-tag">Clean Architecture</li>
+                            <li class="tech-tag">TDD</li>
+                            <li class="tech-tag">BLoC</li>
+                            <li class="tech-tag">SOLID</li>
+                        </ul>
+                    </article>
 
                     <!-- Covid-19EG -->
-                    <div class="col-md-6 col-lg-4 project-item open-source">
-                        <div class="glass-card project-card">
-                            <div class="project-header">
-                                <div class="project-icon-badge"><i class="fas fa-virus text-danger"></i></div>
-                                <div class="project-links">
-                                    <a href="https://github.com/amrabdelrhman423/Covid-19EG" target="_blank" class="project-link-icon" title="GitHub Repo"><i class="fab fa-github"></i></a>
+                    <article class="card project-card reveal" data-category="open-source">
+                        <div class="project-top">
+                            <div class="project-badges">
+                                <div class="project-icon">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                                    </svg>
                                 </div>
                             </div>
-                            <h3 class="project-title">Covid-19EG Tracker</h3>
-                            <p class="project-desc">Mobile application providing real-time analytics, statistical tracking, and health metrics for COVID-19 data in Egypt and globally.</p>
-                            <div class="project-tech-tags">
-                                <span class="project-tech-tag">Flutter</span>
-                                <span class="project-tech-tag">REST API</span>
-                                <span class="project-tech-tag">Open Source</span>
+                            <div class="project-links">
+                                <a href="https://github.com/amrabdelrhman423/Covid-19EG" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View Covid-19EG Tracker on GitHub" title="GitHub Repository">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+                                    </svg>
+                                </a>
                             </div>
                         </div>
-                    </div>
+                        <span class="project-category">Analytics &middot; Open Source</span>
+                        <h3 class="project-title">Covid-19EG Tracker</h3>
+                        <p class="project-desc">Open-source analytics tracker delivering real-time statistical metrics for Egypt and global regions via REST APIs.</p>
+                        <ul class="tech-list" aria-label="Technologies">
+                            <li class="tech-tag">Flutter</li>
+                            <li class="tech-tag">REST API</li>
+                            <li class="tech-tag">Open Source</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Education & Credentials -->
-        <section class="section-padding" id="education" style="background: rgba(17, 24, 39, 0.4);">
+        <!-- 05. Education & Credentials -->
+        <section class="section section-alt" id="education" aria-labelledby="education-heading">
             <div class="container">
-                <div class="text-center section-header">
-                    <span class="section-tag"><i class="fas fa-graduation-cap"></i> Qualifications</span>
-                    <h2 class="section-title">Education & Training</h2>
+                <div class="section-header reveal">
+                    <div class="section-eyebrow">
+                        <span class="section-index" aria-hidden="true">05</span>
+                        <span>Qualifications</span>
+                    </div>
+                    <h2 class="section-title" id="education-heading">Education &amp; Training</h2>
                     <p class="section-subtitle">Academic degrees and intensive engineering track accreditations.</p>
                 </div>
 
-                <div class="row g-4 justify-content-center">
+                <div class="grid-2">
                     <!-- ITI -->
-                    <div class="col-md-6">
-                        <div class="glass-card">
-                            <span class="timeline-date">2020 – 2021</span>
-                            <h3 class="mt-2 mb-1" style="font-size: 1.35rem;">Intensive Cross-Platform Track</h3>
-                            <h5 class="text-info fw-bold mb-3">Information Technology Institute (ITI)</h5>
-                            <p class="text-muted m-0">Focused on deep mobile software engineering principles, advanced state management patterns, SOLID design principles, and multi-platform native integrations.</p>
+                    <article class="card edu-card reveal">
+                        <div class="edu-top">
+                            <div class="card-icon card-icon-sm">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                                </svg>
+                            </div>
+                            <span class="date-badge">2020 &ndash; 2021</span>
                         </div>
-                    </div>
+                        <h3 class="edu-degree">Intensive Cross-Platform Track</h3>
+                        <p class="edu-institution">Information Technology Institute (ITI)</p>
+                        <p class="edu-desc">Focused on deep software engineering principles, advanced state management patterns, SOLID design principles, and multi-platform native integrations.</p>
+                    </article>
 
                     <!-- Mansoura University -->
-                    <div class="col-md-6">
-                        <div class="glass-card">
-                            <span class="timeline-date">2016 – 2020</span>
-                            <h3 class="mt-2 mb-1" style="font-size: 1.35rem;">Bachelor’s Degree in Computer Science</h3>
-                            <h5 class="text-info fw-bold mb-3">Mansoura University, Mansoura, Egypt</h5>
-                            <p class="text-muted m-0">Relevant Coursework: Software Engineering, Data Structures & Algorithms, Mobile Application Engineering, Database Management Systems, System Architecture.</p>
+                    <article class="card edu-card reveal">
+                        <div class="edu-top">
+                            <div class="card-icon card-icon-sm">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                                </svg>
+                            </div>
+                            <span class="date-badge">2016 &ndash; 2020</span>
                         </div>
-                    </div>
+                        <h3 class="edu-degree">Bachelor&rsquo;s Degree in Computer Science</h3>
+                        <p class="edu-institution">Mansoura University, Mansoura, Egypt</p>
+                        <p class="edu-desc">Relevant Coursework: Software Engineering, Data Structures &amp; Algorithms, Mobile Application Engineering, Database Management Systems, System Architecture.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section class="section-padding" id="contact">
+        <!-- 06. Contact Section -->
+        <section class="section" id="contact" aria-labelledby="contact-heading">
             <div class="container">
-                <div class="text-center section-header">
-                    <span class="section-tag"><i class="fas fa-envelope-open-text"></i> Connect</span>
-                    <h2 class="section-title">Get In Touch</h2>
-                    <p class="section-subtitle">Feel free to reach out for senior engineering opportunities, consultations, or technical collaborations.</p>
+                <div class="section-header reveal">
+                    <div class="section-eyebrow">
+                        <span class="section-index" aria-hidden="true">06</span>
+                        <span>Connect</span>
+                    </div>
+                    <h2 class="section-title" id="contact-heading">Get In Touch</h2>
+                    <p class="section-subtitle">Open to Software Engineer roles &mdash; mobile, backend, or full-stack.</p>
                 </div>
 
-                <div class="row g-4 align-items-stretch">
-                    <div class="col-lg-5">
-                        <div class="contact-item-card" data-copy="Cairo, Egypt" style="cursor: pointer;" title="Click to copy location">
-                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                            <div class="contact-info">
-                                <h5>Location</h5>
-                                <p>Cairo, Egypt</p>
+                <div class="contact-layout">
+                    <!-- Contact Channels -->
+                    <div class="contact-channels reveal">
+                        <div class="contact-row-card">
+                            <div class="contact-row-main">
+                                <div class="contact-icon-box" aria-hidden="true">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </div>
+                                <a href="mailto:amrmedo432@gmail.com" class="contact-row-link">
+                                    <span class="contact-label">Email</span>
+                                    <span class="contact-value">amrmedo432@gmail.com</span>
+                                </a>
                             </div>
+                            <button type="button" class="copy-btn" data-copy="amrmedo432@gmail.com" data-copy-label="Email" aria-label="Copy email address" title="Copy email">
+                                <svg class="icon icon-xs icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <svg class="icon icon-xs icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </button>
                         </div>
 
-                        <a href="mailto:amrmedo432@gmail.com" class="contact-item-card text-decoration-none" title="Send Email to amrmedo432@gmail.com">
-                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                            <div class="contact-info">
-                                <h5>Email</h5>
-                                <p>amrmedo432@gmail.com</p>
+                        <div class="contact-row-card">
+                            <div class="contact-row-main">
+                                <div class="contact-icon-box" aria-hidden="true">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                </div>
+                                <a href="tel:+201001146532" class="contact-row-link">
+                                    <span class="contact-label">Phone</span>
+                                    <span class="contact-value">+20 100 114 6532</span>
+                                </a>
                             </div>
-                        </a>
-
-                        <a href="tel:+201001146532" class="contact-item-card text-decoration-none" title="Call +20 100 114 6532">
-                            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
-                            <div class="contact-info">
-                                <h5>Phone</h5>
-                                <p>+20 100 114 6532</p>
-                            </div>
-                        </a>
-
-                        <div class="glass-card mt-3 text-center">
-                            <h5 class="text-muted mb-3 text-uppercase fs-6">Download Resume</h5>
-                            <a href="PDF/Amr-AbdeLrhmanCV.pdf" target="_blank" download class="btn-primary-custom w-100 justify-content-center">
-                                <i class="fas fa-file-pdf"></i> Amr-AbdeLrhmanCV.pdf
-                            </a>
+                            <button type="button" class="copy-btn" data-copy="+20 100 114 6532" data-copy-label="Phone number" aria-label="Copy phone number" title="Copy phone">
+                                <svg class="icon icon-xs icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <svg class="icon icon-xs icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </button>
                         </div>
+
+                        <div class="contact-row-card">
+                            <div class="contact-row-main">
+                                <div class="contact-icon-box" aria-hidden="true">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div class="contact-row-link">
+                                    <span class="contact-label">Location</span>
+                                    <span class="contact-value">Cairo, Egypt</span>
+                                </div>
+                            </div>
+                            <button type="button" class="copy-btn" data-copy="Cairo, Egypt" data-copy-label="Location" aria-label="Copy location" title="Copy location">
+                                <svg class="icon icon-xs icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <svg class="icon icon-xs icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <a href="https://www.linkedin.com/in/amr-abdelrhman-7891aa17b/" target="_blank" rel="noopener noreferrer" class="contact-row-card contact-row-interactive">
+                            <div class="contact-row-main">
+                                <div class="contact-icon-box" aria-hidden="true">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                                    </svg>
+                                </div>
+                                <div class="contact-row-link">
+                                    <span class="contact-label">LinkedIn</span>
+                                    <span class="contact-value">amr-abdelrhman</span>
+                                </div>
+                            </div>
+                            <svg class="icon icon-xs contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </a>
+
+                        <a href="https://github.com/amrabdelrhman423" target="_blank" rel="noopener noreferrer" class="contact-row-card contact-row-interactive">
+                            <div class="contact-row-main">
+                                <div class="contact-icon-box" aria-hidden="true">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+                                    </svg>
+                                </div>
+                                <div class="contact-row-link">
+                                    <span class="contact-label">GitHub</span>
+                                    <span class="contact-value">amrabdelrhman423</span>
+                                </div>
+                            </div>
+                            <svg class="icon icon-xs contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </a>
                     </div>
 
-                    <div class="col-lg-7">
-                        <div class="map-container">
-                            <iframe class="w-100 h-100" style="min-height: 380px; border: 0;"
-                                src="https://maps.google.com/maps?width=600&amp;height=450&amp;hl=en&amp;q=cairo,egypt&amp;t=&amp;z=11&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-                                allowfullscreen="" loading="lazy" aria-hidden="false" tabindex="0"></iframe>
+                    <!-- Primary CTA Panel -->
+                    <div class="card cta-panel reveal">
+                        <div class="status-pill">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Available for New Opportunities</span>
+                        </div>
+                        <h3 class="cta-title">Let&rsquo;s Build Something Great</h3>
+                        <p class="cta-desc">
+                            Looking for a Software Engineer who can own features from mobile UI and backend APIs to Dockerized cloud deployments and AI integrations? Let&rsquo;s talk.
+                        </p>
+
+                        <div class="cta-actions">
+                            <a href="mailto:amrmedo432@gmail.com" class="btn btn-primary btn-lg">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                                <span>Email Me</span>
+                            </a>
+                            <a href="PDF/Amr-AbdeLrhmanCV.pdf" target="_blank" rel="noopener noreferrer" download class="btn btn-secondary btn-lg">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>Download CV (PDF)</span>
+                            </a>
+                        </div>
+
+                        <div class="cta-footer-meta">
+                            <span class="cta-meta-item">
+                                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                <span>UTC+2 (Cairo) &middot; Replies within 24h</span>
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -579,32 +1079,42 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    <p class="m-0">&copy; 2026 Amr Abdelrhman. All rights reserved.</p>
-                </div>
-                <div class="col-md-6 d-flex justify-content-center justify-content-md-end">
-                    <div class="social-links-footer">
-                        <a href="https://github.com/amrabdelrhman423" target="_blank" class="social-icon-btn" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/amr-abdelrhman-7891aa17b/" target="_blank" class="social-icon-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://www.facebook.com/amr.malak2" target="_blank" class="social-icon-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    </div>
-                </div>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">&copy; 2026 Amr Abdelrhman. Built with precision.</p>
+            <div class="footer-links">
+                <a href="https://github.com/amrabdelrhman423" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub Profile" title="GitHub">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/amr-abdelrhman-7891aa17b/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn Profile" title="LinkedIn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                    </svg>
+                </a>
+                <a href="mailto:amrmedo432@gmail.com" class="icon-btn" aria-label="Email Amr Abdelrhman" title="Email">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </a>
             </div>
         </div>
     </footer>
 
     <!-- Back to Top Button -->
-    <a href="#home" class="floating-top-btn" aria-label="Back to Top">
-        <i class="fas fa-arrow-up"></i>
+    <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
     </a>
 
-    <!-- Bootstrap 5 JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Accessible Toast Feedback -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Custom JS -->
+    <!-- Scripts -->
     <script src="JS/main.js"></script>
 </body>
 

@@ -1,121 +1,304 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // --- Scroll Progress Bar ---
-    const scrollProgress = document.getElementById('scrollProgress');
-    const navbar = document.querySelector('.navbar-custom');
-    const floatingBtn = document.querySelector('.floating-top-btn');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    window.addEventListener('scroll', function () {
-        // Calculate scroll progress percentage
+    /* =========================================================================
+       1. Color Theme Toggle (Dark / Light with Persistence)
+       ========================================================================= */
+    const themeToggle = document.getElementById('themeToggle');
+    const rootEl = document.documentElement;
+
+    function syncThemeButton(theme) {
+        if (!themeToggle) return;
+        const isLight = theme === 'light';
+        themeToggle.setAttribute('aria-pressed', String(isLight));
+        themeToggle.setAttribute(
+            'aria-label',
+            isLight ? 'Switch to dark theme' : 'Switch to light theme'
+        );
+    }
+
+    const initialTheme = rootEl.getAttribute('data-theme') || 'dark';
+    syncThemeButton(initialTheme);
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+            const current = rootEl.getAttribute('data-theme') || 'dark';
+            const next = current === 'dark' ? 'light' : 'dark';
+            rootEl.setAttribute('data-theme', next);
+            syncThemeButton(next);
+            try {
+                localStorage.setItem('portfolio-theme', next);
+            } catch (e) {
+                // Ignore storage restrictions
+            }
+        });
+    }
+
+    /* =========================================================================
+       2. Mobile Navigation Drawer
+       ========================================================================= */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function setMobileMenuOpen(isOpen) {
+        if (!mobileMenuBtn || !mobileDrawer) return;
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        mobileMenuBtn.setAttribute(
+            'aria-label',
+            isOpen ? 'Close navigation menu' : 'Open navigation menu'
+        );
+        mobileDrawer.hidden = !isOpen;
+    }
+
+    if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+            setMobileMenuOpen(!isExpanded);
+        });
+
+        mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+                setMobileMenuOpen(false);
+            });
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !mobileDrawer.hidden) {
+                setMobileMenuOpen(false);
+                mobileMenuBtn.focus();
+            }
+        });
+
+        document.addEventListener('click', function (event) {
+            if (
+                !mobileDrawer.hidden &&
+                !mobileDrawer.contains(event.target) &&
+                !mobileMenuBtn.contains(event.target)
+            ) {
+                setMobileMenuOpen(false);
+            }
+        });
+    }
+
+    /* =========================================================================
+       3. Hero Rotating Focus Text (Reduced-Motion & Hover Safe)
+       ========================================================================= */
+    const rotatingEl = document.getElementById('rotatingText');
+    const rotatingPhrases = [
+        'Mobile Apps',
+        'Backend APIs',
+        'AI Features',
+        'Software Products'
+    ];
+    let phraseIndex = 0;
+    let isPaused = false;
+
+    if (rotatingEl && !prefersReducedMotion.matches) {
+        const heroTitle = rotatingEl.closest('.hero-title');
+        if (heroTitle) {
+            heroTitle.addEventListener('mouseenter', function () { isPaused = true; });
+            heroTitle.addEventListener('mouseleave', function () { isPaused = false; });
+        }
+
+        setInterval(function () {
+            if (isPaused || document.hidden || prefersReducedMotion.matches) return;
+            rotatingEl.classList.add('is-changing');
+            setTimeout(function () {
+                phraseIndex = (phraseIndex + 1) % rotatingPhrases.length;
+                rotatingEl.textContent = rotatingPhrases[phraseIndex];
+                rotatingEl.classList.remove('is-changing');
+            }, 260);
+        }, 2800);
+    }
+
+    /* =========================================================================
+       4. Scroll Progress, Sticky Nav, Active Section & Back-to-Top (rAF)
+       ========================================================================= */
+    const scrollProgress = document.getElementById('scrollProgress');
+    const siteNav = document.getElementById('siteNav');
+    const backToTop = document.getElementById('backToTop');
+    const sections = document.querySelectorAll('header[id], section[id]');
+    const allNavLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+
+    let scrollTicking = false;
+
+    function updateOnScroll() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const progressPercentage = (scrollTop / scrollHeight) * 100;
+        const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
 
         if (scrollProgress) {
-            scrollProgress.style.width = `${progressPercentage}%`;
+            scrollProgress.style.width = progress + '%';
         }
 
-        // Navbar scrolled state & back-to-top visibility
-        if (window.scrollY > 50) {
-            if (navbar) navbar.classList.add('scrolled');
-            if (floatingBtn) floatingBtn.classList.add('visible');
-        } else {
-            if (navbar) navbar.classList.remove('scrolled');
-            if (floatingBtn) floatingBtn.classList.remove('visible');
+        const isScrolled = scrollTop > 36;
+        if (siteNav) siteNav.classList.toggle('scrolled', isScrolled);
+        if (backToTop) backToTop.classList.toggle('visible', scrollTop > 420);
+
+        let activeId = 'home';
+        const offset = 140;
+        sections.forEach(function (section) {
+            const top = section.offsetTop - offset;
+            if (scrollTop >= top) {
+                activeId = section.getAttribute('id') || activeId;
+            }
+        });
+
+        // Ensure bottom contact section highlights when scrolled to page bottom
+        if (maxScroll > 0 && scrollTop >= maxScroll - 40) {
+            activeId = 'contact';
         }
-    });
 
-    // --- Active Nav Link Highlighting ---
-    const sections = document.querySelectorAll('section[id], header[id]');
-    const navLinks = document.querySelectorAll('.nav-link-custom');
-
-    window.addEventListener('scroll', function () {
-        let currentSectionId = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 120;
-            const sectionHeight = section.offsetHeight;
-            if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-                currentSectionId = section.getAttribute('id');
+        allNavLinks.forEach(function (link) {
+            const matches = link.getAttribute('href') === '#' + activeId;
+            link.classList.toggle('active', matches);
+            if (matches) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
             }
         });
 
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${currentSectionId}`) {
-                link.classList.add('active');
-            }
-        });
-    });
-
-    // --- MixItUp Project Filter Initialization ---
-    const mixContainer = document.querySelector('#mixit-container');
-    if (mixContainer && typeof mixitup !== 'undefined') {
-        var mixer = mixitup(mixContainer, {
-            selectors: {
-                target: '.project-item'
-            },
-            animation: {
-                duration: 400,
-                effects: 'fade translateY(30px) scale(0.95)',
-                easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
-            }
-        });
+        scrollTicking = false;
     }
 
-    // Filter Buttons Toggle Active State
+    window.addEventListener(
+        'scroll',
+        function () {
+            if (!scrollTicking) {
+                window.requestAnimationFrame(updateOnScroll);
+                scrollTicking = true;
+            }
+        },
+        { passive: true }
+    );
+    updateOnScroll();
+
+    /* =========================================================================
+       5. Accessible Project Category Filtering
+       ========================================================================= */
     const filterBtns = document.querySelectorAll('.filter-btn');
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', function () {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-        });
-    });
+    const projectCards = document.querySelectorAll('#projectsGrid .project-card');
+    const filterStatus = document.getElementById('filterStatus');
 
-    // --- Copy Contact Info to Clipboard ---
-    const copyElements = document.querySelectorAll('[data-copy]');
-    copyElements.forEach(el => {
-        el.addEventListener('click', function () {
-            const textToCopy = this.getAttribute('data-copy');
-            if (textToCopy) {
-                navigator.clipboard.writeText(textToCopy).then(() => {
-                    const originalText = this.innerHTML;
-                    this.innerHTML = `<i class="fas fa-check"></i> Copied!`;
-                    setTimeout(() => {
-                        this.innerHTML = originalText;
-                    }, 2000);
-                }).catch(err => {
-                    console.error('Failed to copy: ', err);
-                });
+    filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const filter = btn.getAttribute('data-filter') || 'all';
+
+            filterBtns.forEach(function (b) {
+                const isSelected = b === btn;
+                b.classList.toggle('active', isSelected);
+                b.setAttribute('aria-pressed', String(isSelected));
+            });
+
+            let visibleCount = 0;
+            projectCards.forEach(function (card) {
+                const category = card.getAttribute('data-category');
+                const shouldShow = filter === 'all' || category === filter;
+                card.classList.toggle('is-hidden', !shouldShow);
+                if (shouldShow) {
+                    card.classList.add('is-visible');
+                    visibleCount++;
+                }
+            });
+
+            if (filterStatus) {
+                const label = btn.textContent.replace(/\d+/g, '').trim();
+                filterStatus.textContent = 'Showing ' + visibleCount + ' ' + label.toLowerCase();
             }
         });
     });
 
-    // --- ScrollReveal Staggered Animations ---
-    if (typeof ScrollReveal !== 'undefined') {
-        const sr = ScrollReveal({
-            distance: '40px',
-            duration: 1000,
-            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-            reset: false
-        });
+    /* =========================================================================
+       6. Non-Destructive Copy to Clipboard + Toast Feedback
+       ========================================================================= */
+    const copyBtns = document.querySelectorAll('.copy-btn[data-copy]');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
 
-        sr.reveal('.hero-content-col', { origin: 'left' });
-        sr.reveal('.hero-avatar-col', { origin: 'right', delay: 200 });
-        sr.reveal('.section-header', { origin: 'bottom' });
-        sr.reveal('.skill-card', { origin: 'bottom', interval: 120 });
-        sr.reveal('.timeline-item', { origin: 'left', interval: 180 });
-        sr.reveal('.project-item', { origin: 'bottom', interval: 140 });
-        sr.reveal('.contact-item-card', { origin: 'left', interval: 150 });
+    function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            toastEl.classList.remove('is-visible');
+        }, 2200);
     }
 
-    // --- Loading Screen Dismissal ---
-    const loadingLayer = document.getElementById('loading');
-    if (loadingLayer) {
-        setTimeout(() => {
-            loadingLayer.style.opacity = '0';
-            loadingLayer.style.transition = 'opacity 0.6s ease-out';
-            setTimeout(() => {
-                loadingLayer.style.display = 'none';
-            }, 600);
-        }, 400);
+    function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                resolve();
+            } catch (err) {
+                document.body.removeChild(temp);
+                reject(err);
+            }
+        });
+    }
+
+    copyBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const value = btn.getAttribute('data-copy');
+            const label = btn.getAttribute('data-copy-label') || 'Text';
+            if (!value) return;
+
+            copyText(value)
+                .then(function () {
+                    btn.classList.add('is-copied');
+                    showToast(label + ' copied to clipboard');
+                    setTimeout(function () {
+                        btn.classList.remove('is-copied');
+                    }, 2000);
+                })
+                .catch(function () {
+                    showToast('Unable to copy ' + label.toLowerCase());
+                });
+        });
+    });
+
+    /* =========================================================================
+       7. Progressive Reveal via IntersectionObserver (Zero External Deps)
+       ========================================================================= */
+    const revealEls = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
+        document.documentElement.classList.add('js-ready');
+
+        const observer = new IntersectionObserver(
+            function (entries, obs) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                rootMargin: '0px 0px -48px 0px',
+                threshold: 0.08
+            }
+        );
+
+        revealEls.forEach(function (el) {
+            observer.observe(el);
+        });
+    } else {
+        revealEls.forEach(function (el) {
+            el.classList.add('is-visible');
+        });
     }
 });
